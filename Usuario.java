@@ -9,5 +9,4 @@ public class Usuario{
         this.nome = nome;
         this.senha = senha;
     }
-
 }
