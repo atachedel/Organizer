@@ -17,13 +17,13 @@ public class Item {
     }
     
     public void setPrecoVenda(double precoVenda){
-        if(precoVenda != 0){
+        if(precoVenda >= 0){
             this.precoVenda=precoVenda;
         }
     }
 
     public void setPrecoCompra(double precoCompra){
-        if (precoCompra != 0){
+        if (precoCompra >= 0){
             this.precoCompra=precoCompra;
         }
     }
