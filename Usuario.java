@@ -10,4 +10,34 @@ public class Usuario{
         this.senha = senha;
     }
 
+    //setters
+    public void setId (int id){
+        this.id = id;
+    }
+    
+    public void setNome (String nome){
+        this.nome = nome;
+    }
+
+    public void setEmail (String email){
+        this.email = email;
+    }
+
+    public void setSenha (String senha){
+        this.senha = senha;
+    }
+
+    //getters
+    public int getId() {
+        return this.id;
+    }
+
+    public String getNome(){
+        return this.nome;
+    }
+
+    public String getEmail(){
+        return this.email;
+    }
+    //não vai ter getSenha, por razões óbvias
 }
