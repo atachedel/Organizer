@@ -4,7 +4,9 @@ public class Estoque {
     private boolean disponibilidade;
 
     public Estoque (int quantidade, Categoria categoria, boolean disponibilidade){
-        quantidade = this.quantidade;
+        if (this.quantidade >= 0){
+            quantidade = this.quantidade;
+        }
         disponibilidade = this.disponibilidade;
     }
 
