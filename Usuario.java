@@ -21,7 +21,6 @@ public class Usuario{
     public void setSenha (String senha){
         this.senha = senha;
     }
-
     //getters
     public String getNome(){
         return this.nome;
