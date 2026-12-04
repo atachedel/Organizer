@@ -1,23 +1,32 @@
+//representa um produto, com nome, precos e quantidade
 public class Item {
     private String nome;
     private double precoVenda;
     private double precoCompra;
     private int quantidade;
+    private Categoria categoria;
 
-    public Item (String nome, double precoVenda, double precoCompra, int quantidade){
+    //cria o item com todos os dados
+    public Item (String nome, double precoVenda, double precoCompra, int quantidade, Categoria categoria){
         this.nome = nome;
         this.precoVenda = precoVenda;
         this.precoCompra = precoCompra;
         this.quantidade=quantidade;
+        this.categoria = categoria;
     }
     
-    //setters
+    //setters, hyago para de narrar minhas ações
+
     public void setNome(String nome){
         if(nome != null && !nome.isBlank()){
             this.nome=nome;
         }
     }
-    
+
+    public void setCategoria(Categoria categoria){
+        this.categoria = categoria;
+    }
+
     public void setPrecoVenda(double precoVenda){
         if(precoVenda > 0){
             this.precoVenda=precoVenda;
@@ -38,18 +47,22 @@ public class Item {
 
     //getters
 
+    //retorna o nome do item
     public String getNome(){
         return this.nome;
     }
 
+    //retorna o preco de venda
     public double getPrecoVenda(){
         return this.precoVenda;
     }
 
+    //retorna o preco de compra
     public double getPrecoCompra(){
         return this.precoCompra;
     }
 
+    //retorna a quantidade do item
     public int getQuantidade(){
         return this.quantidade;
     }

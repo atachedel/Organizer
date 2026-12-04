@@ -1,8 +1,10 @@
+//guarda os dados de quem usa o sistema
 public class Usuario{
     private String nome;
     private String email;
     private String senha;
 
+    //cria o usuario com nome, email e senha
     public Usuario(String nome, String email, String senha){
         this.nome = nome;
         this.email = email;
@@ -10,24 +12,35 @@ public class Usuario{
     }
 
     //setters
+
+    //muda o nome do usuario
     public void setNome (String nome){
         this.nome = nome;
     }
 
+    //muda o email do usuario
     public void setEmail (String email){
         this.email = email;
     }
 
+    //muda a senha do usuario
     public void setSenha (String senha){
         this.senha = senha;
     }
     //getters
+
+    //retorna o nome do usuario
     public String getNome(){
         return this.nome;
     }
 
+    //retorna o email do usuario
     public String getEmail(){
         return this.email;
+    }
+
+    public void criarItem(String nome, double vendaPreco, double compraPreco, int quantidade, Categoria categoria){
+        Item item = new Item(nome, vendaPreco, compraPreco, quantidade, categoria);
     }
     //não vai ter getSenha, por razões óbvias
 }
