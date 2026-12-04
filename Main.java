@@ -8,7 +8,6 @@ public class Main {
         n1.criarItem("Makitao", 1000, 19.5, 67, c1);
         
         c1.adicionarItem(i1);
-        c1.adicionarItem(i2);
 
         System.out.println("Itens da categoria " + c1.getNome() + ":");
         c1.lerItens();

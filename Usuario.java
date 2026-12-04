@@ -40,7 +40,8 @@ public class Usuario{
     }
 
     public void criarItem(String nome, double vendaPreco, double compraPreco, int quantidade, Categoria categoria){
-        Item item = new Item(nome, vendaPreco, compraPreco, quantidade, categoria);
+        Item coisa = new Item(nome, vendaPreco, compraPreco, quantidade, categoria);
+        categoria.adicionarItem(coisa);
     }
     //não vai ter getSenha, por razões óbvias
 }
