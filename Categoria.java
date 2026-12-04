@@ -28,4 +28,10 @@ public class Categoria {
     public List<Item> getItems() {
         return items;
     }
+    //TESTE
+    public void lerItens() {
+        for (Item item : items) {
+            System.out.println(item.getNome());
+        }
+    }
 }
