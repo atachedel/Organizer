@@ -3,13 +3,14 @@ import java.util.List;
 
 //agrupa os itens por categoria (ex: bebidas, limpeza)
 public class Categoria {
-    
+    private Estoque estoque;
     private String nome;
     private List<Item> items;
 
     //cria a categoria com o nome e uma lista de itens vazia
-    public Categoria(String nome){
+    public Categoria(String nome, Estoque estoque){
 
+        this.estoque = estoque;
         this.nome = nome;
         this.items = new ArrayList<>();
     }
@@ -29,8 +30,10 @@ public class Categoria {
         return items;
     }
     //TESTE
-    public void lerItens() {
+    public void somartotal() {
         for (Item item : items) {
+            System.out.println(estoque.somaPrecocompra());
+            System.out.println(estoque.somaPrecovenda());
             System.out.println(item.getNome());
         }
     }

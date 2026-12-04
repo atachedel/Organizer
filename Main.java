@@ -11,6 +11,6 @@ public class Main {
         c1.adicionarItem(i2);
 
         System.out.println("Itens da categoria " + c1.getNome() + ":");
-        c1.lerItens();
+        c1.somartotal();
     }
 }

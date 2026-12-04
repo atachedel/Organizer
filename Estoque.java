@@ -3,7 +3,7 @@ public class Estoque {
     private int quantidade;
     private Categoria categoria;
     private boolean disponibilidade;
-
+    private Item item;
     //cria o estoque, so aceita quantidade se nao for negativa
     public Estoque(int quantidade, Categoria categoria, boolean disponibilidade){
         this.categoria = categoria;
@@ -49,5 +49,11 @@ public class Estoque {
     //retorna se ta disponivel
     public boolean getDisponibilidade(){
         return this.disponibilidade;
+    }
+    public double somaPrecocompra(){
+        return this.item.getPrecoCompra() * getQuantidade(); 
+    }
+    public double somaPrecovenda(){
+        return this.item.getPrecoVenda() * getQuantidade();
     }
 }
