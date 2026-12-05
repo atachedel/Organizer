@@ -9,8 +9,21 @@ public class Item {
     //cria o item com todos os dados
     public Item (String nome, double precoVenda, double precoCompra, int quantidade, Categoria categoria){
         this.nome = nome;
+        
+        //Condição que evita valores negativos
+        if( precoVenda >= 0){
         this.precoVenda = precoVenda;
+        }
+        else{
+            System.out.println("Total invalido");
+        }
+        if( precoCompra >= 0){
         this.precoCompra = precoCompra;
+        }
+        else{
+        System.out.println("Total invalido");
+        }
+
         this.quantidade=quantidade;
         this.categoria = categoria;
     }

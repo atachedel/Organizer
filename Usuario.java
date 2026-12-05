@@ -40,6 +40,8 @@ public class Usuario{
     }
 
     // Criações
+
+    //necessita de banco de dados -não utilizada no momento
     public Categoria criarCategoria(String nome, Estoque estoque){
         Categoria categoria = new Categoria(nome, estoque);
         return categoria;
