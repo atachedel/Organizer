@@ -30,11 +30,34 @@ public class Categoria {
         return items;
     }
     //TESTE
-    public void somartotal() {
-        for (Item item : items) {
-            System.out.println(estoque.somaPrecocompra());
-            System.out.println(estoque.somaPrecovenda());
-            System.out.println(item.getNome());
-        }
+    public void mostrarCompras(){
+             for (Item item : items){
+        System.out.println(item.getNome() + " - " + item.getPrecoCompra() + " x " + item.getQuantidade() + " = " + item.totalCompra());
+
+     }
     }
+    public void somarCompra(){
+    double totalCompra = 0;
+
+     
+     for (Item item : items) {
+        totalCompra += item.getPrecoCompra() * item.getQuantidade();
+
+    }
+        System.out.println("Total de compra: " + totalCompra);
+    }
+    public void somarVenda(){
+    double totalVenda = 0;
+
+     for (Item item : items) {
+        totalVenda += item.getPrecoVenda() * item.getQuantidade();
+    }
+       System.out.println("Total de venda: " + totalVenda);
+    }
+
+public void somartotal() {
+mostrarCompras();
+somarCompra();
+somarVenda();
+}
 }
