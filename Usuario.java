@@ -27,7 +27,6 @@ public class Usuario{
     public void setSenha (String senha){
         this.senha = senha;
     }
-
     //getters
 
     //retorna o nome do usuario
@@ -38,6 +37,20 @@ public class Usuario{
     //retorna o email do usuario
     public String getEmail(){
         return this.email;
+    }
+
+    // Criações
+
+    //necessita de banco de dados -não utilizada no momento
+    public Categoria criarCategoria(String nome, Estoque estoque){
+        Categoria categoria = new Categoria(nome, estoque);
+        return categoria;
+    }
+
+    public Item criarItem(String nome, double vendaPreco, double compraPreco, int quantidade, Categoria categoria){
+        Item coisa = new Item(nome, vendaPreco, compraPreco, quantidade, categoria);
+        categoria.adicionarItem(coisa);
+        return coisa;
     }
     //não vai ter getSenha, por razões óbvias
 }

@@ -4,43 +4,62 @@ public class Item {
     private double precoVenda;
     private double precoCompra;
     private int quantidade;
+    private Categoria categoria;
 
     //cria o item com todos os dados
-    public Item (String nome, double precoVenda, double precoCompra, int quantidade){
+    public Item (String nome, double precoVenda, double precoCompra, int quantidade, Categoria categoria){
         this.nome = nome;
+        
+        //Condição que evita valores negativos
+        if( precoVenda >= 0){
         this.precoVenda = precoVenda;
+        }
+        else{
+            System.out.println("Total invalido");
+        }
+        if( precoCompra >= 0){
         this.precoCompra = precoCompra;
+        }
+        else{
+        System.out.println("Total invalido");
+        }
+
         this.quantidade=quantidade;
+        this.categoria = categoria;
     }
     
-    //setters
+    //setters, hyago para de narrar minhas ações
 
-    //muda o nome, ignora nome vazio
     public void setNome(String nome){
         if(nome != null && !nome.isBlank()){
             this.nome=nome;
         }
     }
-    
-    //muda o preco de venda, so aceita maior que zero
+
+    public void setCategoria(Categoria categoria){
+        this.categoria = categoria;
+    }
+
     public void setPrecoVenda(double precoVenda){
         if(precoVenda > 0){
             this.precoVenda=precoVenda;
         }
     }
 
-    //muda o preco de compra, so aceita maior que zero
     public void setPrecoCompra(double precoCompra){
         if (precoCompra > 0){
             this.precoCompra=precoCompra;
         }
     }
 
-    //muda a quantidade, ignora valor negativo
     public void setQuantidade (int quantidade){
         if (quantidade >= 0){
             this.quantidade=quantidade;
         }
+    }
+
+    public double totalCompra(){
+        return getPrecoCompra() * getQuantidade();
     }
 
     //getters
