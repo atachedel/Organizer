@@ -39,9 +39,16 @@ public class Usuario{
         return this.email;
     }
 
-    public void criarItem(String nome, double vendaPreco, double compraPreco, int quantidade, Categoria categoria){
+    // Criações
+    public Categoria criarCategoria(String nome, Estoque estoque){
+        Categoria categoria = new Categoria(nome, estoque);
+        return categoria;
+    }
+
+    public Item criarItem(String nome, double vendaPreco, double compraPreco, int quantidade, Categoria categoria){
         Item coisa = new Item(nome, vendaPreco, compraPreco, quantidade, categoria);
         categoria.adicionarItem(coisa);
+        return coisa;
     }
     //não vai ter getSenha, por razões óbvias
 }

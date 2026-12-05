@@ -45,6 +45,10 @@ public class Item {
         }
     }
 
+    public double totalCompra(){
+        return getPrecoCompra() * getQuantidade();
+    }
+
     //getters
 
     //retorna o nome do item
