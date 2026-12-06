@@ -29,4 +29,4 @@ A classe *Usuário* permite criar um usuário comum, que por sua vez é capaz de
 O Usuário, entretanto não pode criar *Estoque* ou *Categoria* estes objetos devem ser instanciados pelo desenvolvedor previamente.
 
 ## Criação de itens
-Todos os Itens precisam de um nome, preço de venda, de compra, quantidade inicial e Categoria à qual pertencerão.
+Todos os Itens precisam de um nome, preço de venda, de compra, quantidade inicial e Categoria à qual pertencerão. Quantidade pode ser editada pelos botões acicionar e retirar.
