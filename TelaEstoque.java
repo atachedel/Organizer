@@ -10,14 +10,14 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 //janela do sistema: so cuida de ler os campos e mostrar mensagens
-//as regras de negocio ficam na classe Item, a tela apenas chama os metodos dela
+//as regras de negocio ficam nas classes Item e Estoque, a tela apenas chama os metodos delas
 public class TelaEstoque extends JFrame {
-    private Estoque estoque;
-    private Categoria categoria;
+    private Estoque estoque; //guarda as categorias criadas
     private Item item; //item cadastrado no momento (null ate cadastrar)
 
     //campos de entrada
     private JTextField txtNome;
+    private JTextField txtCategoria;
     private JTextField txtPrecoCompra;
     private JTextField txtPrecoVenda;
     private JTextField txtQuantidade;
@@ -35,8 +35,6 @@ public class TelaEstoque extends JFrame {
     public TelaEstoque(){
         super("Organizer - Controle de Estoque");
         this.estoque = new Estoque("Estoque principal");
-        this.categoria = new Categoria("Geral", estoque);
-        this.estoque.setCategoria(categoria);
 
         montarTela();
         ligarEventos();
@@ -51,14 +49,17 @@ public class TelaEstoque extends JFrame {
     //cria os campos, os botoes e a linha de status
     private void montarTela(){
         //campos com seus rotulos, um embaixo do outro
-        JPanel painelCampos = new JPanel(new GridLayout(4, 2, 8, 8));
+        JPanel painelCampos = new JPanel(new GridLayout(5, 2, 8, 8));
         txtNome = new JTextField(15);
+        txtCategoria = new JTextField(15);
         txtPrecoCompra = new JTextField(15);
         txtPrecoVenda = new JTextField(15);
         txtQuantidade = new JTextField(15);
 
         painelCampos.add(new JLabel("Nome:"));
         painelCampos.add(txtNome);
+        painelCampos.add(new JLabel("Categoria:"));
+        painelCampos.add(txtCategoria);
         painelCampos.add(new JLabel("Preço de compra (R$):"));
         painelCampos.add(txtPrecoCompra);
         painelCampos.add(new JLabel("Preço de venda (R$):"));
@@ -103,17 +104,23 @@ public class TelaEstoque extends JFrame {
     private void cadastrar(){
         try {
             String nome = lerTexto(txtNome, "Nome");
+            String nomeCategoria = lerTexto(txtCategoria, "Categoria");
             double precoCompra = lerDecimal(txtPrecoCompra, "Preço de compra");
             double precoVenda = lerDecimal(txtPrecoVenda, "Preço de venda");
             int quantidade = lerInteiro(txtQuantidade, "Quantidade");
 
             //o construtor do Item confere as regras (nome, precos e quantidade)
-            Item novo = new Item(nome, precoVenda, precoCompra, quantidade, categoria);
+            Item novo = new Item(nome, precoVenda, precoCompra, quantidade, null);
+
+            //so depois do item ser valido a categoria e buscada ou criada no estoque,
+            //assim nao sobra categoria vazia quando o cadastro da erro
+            Categoria categoria = estoque.buscarOuCriarCategoria(nomeCategoria);
+            novo.setCategoria(categoria);
             categoria.adicionarItem(novo);
             item = novo;
 
             atualizarStatus();
-            mostrarInfo("Item \"" + item.getNome() + "\" cadastrado com sucesso!");
+            mostrarInfo("Item \"" + item.getNome() + "\" cadastrado na categoria \"" + categoria.getNome() + "\"!");
         } catch (IllegalArgumentException ex) {
             mostrarErro(ex.getMessage());
         }
@@ -126,6 +133,7 @@ public class TelaEstoque extends JFrame {
         }
         String dados = "Nome: " + item.getNome()
                 + "\nCategoria: " + item.getCategoria().getNome()
+                + " (" + item.getCategoria().getItems().size() + " item(s) nessa categoria)"
                 + "\nPreço de compra: " + formatarDinheiro(item.getPrecoCompra())
                 + "\nPreço de venda: " + formatarDinheiro(item.getPrecoVenda())
                 + "\nQuantidade em estoque: " + item.getQuantidade()
@@ -241,7 +249,7 @@ public class TelaEstoque extends JFrame {
         if (item == null){
             lblStatus.setText("Nenhum item cadastrado.");
         } else {
-            lblStatus.setText("Item atual: " + item.getNome() + "  |  Em estoque: " + item.getQuantidade());
+            lblStatus.setText("Item atual: " + item.getNome() + " (" + item.getCategoria().getNome() + ")  |  Em estoque: " + item.getQuantidade());
         }
     }
 
