@@ -259,4 +259,8 @@ public class TelaEstoque extends JFrame {
     private void mostrarErro(String mensagem){
         JOptionPane.showMessageDialog(this, mensagem, "Atenção", JOptionPane.WARNING_MESSAGE);
     }
+
+    // validações 
+
+    
 }

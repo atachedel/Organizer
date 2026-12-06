@@ -9,16 +9,20 @@ public class Categoria {
 
     //cria a categoria com o nome e uma lista de itens vazia
     public Categoria(String nome, Estoque estoque){
-
-        this.estoque = estoque;
-        this.nome = nome;
-        this.items = new ArrayList<>();
+    if (nome == null || nome.isBlank()){
+        throw new IllegalArgumentException("Nome da categoria inválido!");
     }
-
-    //retorna o nome da categoria
-    public String getNome(){
-        return nome;
+    if (estoque == null){
+        throw new IllegalArgumentException("Estoque inválido!");
     }
+    this.nome = nome.trim();
+    this.estoque = estoque;
+    this.items = new ArrayList<>();
+}
+
+public String getNome(){
+    return nome;
+}
 
     //coloca um item novo na categoria
     public void adicionarItem(Item item) {

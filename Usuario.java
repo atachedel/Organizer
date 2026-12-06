@@ -31,11 +31,17 @@ public class Usuario{
 
     //retorna o nome do usuario
     public String getNome(){
+        if (this.nome == null || this.nome.isBlank()){
+            throw new IllegalArgumentException("Nome de Usuário inválido!");
+        }
         return this.nome;
     }
 
     //retorna o email do usuario
     public String getEmail(){
+        if (this.email == null || this.email.isBlank()){
+            throw new IllegalArgumentException("Email inválido!");
+        }
         return this.email;
     }
 
