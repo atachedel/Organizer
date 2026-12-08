@@ -12,7 +12,7 @@ Sistema projetado para realizar estoque, dividido em categorias permitindo uma p
   - Arquitetura, documentação e manutenção.
   
   ### João Victor
-  - Implementação das regras de negócio e Manutenção, Protótipo de interface (na branch joao_victor).
+  - Implementação das regras de negócio e Manutenção, Protótipo de interface em HTML e CSS(na branch joao_victor).
   
   ### João Pedro Fernandes
   - Construção inicial das classes e validações.
